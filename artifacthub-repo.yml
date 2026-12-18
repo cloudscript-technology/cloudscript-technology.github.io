@@ -13,4 +13,9 @@ repositoryID: 8c96daa8-ddd6-422b-9c65-5281f49e30e9
 owners:
   - name: jonathan.schmitt
     email: jonathan.schmitt@cloudscript.com.br
-ignore: []
+ignore:
+  # dumpscript 1.9.0 foi publicado com a anotacao artifacthub.io/changes
+  # invalida (YAML sem aspas). O pacote e imutavel; sem isto o Artifact Hub
+  # tenta indexa-lo e reporta erro a cada release. Segue instalavel via Helm.
+  - name: dumpscript
+    version: ^1\.9\.0$
